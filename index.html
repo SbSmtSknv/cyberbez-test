@@ -33,8 +33,7 @@ const n=el('input');n.type='text';n.placeholder='Твоё имя (необяза
 const l=el('label',' Тренировка: показывать правильный ответ сразу'),c=document.createElement('input');c.type='checkbox';c.checked=instant;c.onchange=()=>instant=c.checked;l.prepend(c);
 row()('Начать тест','main',start)}
 function start(){
-const g=[];for(let k=0;k<BASE.length;k+=5)g.push(BASE.slice(k,k+5));
-quiz=mix(g).slice(0,20).map(x=>{const [q,...o]=x[Math.random()*5|0];return{q,right:o[0],o:mix(o)}});
+quiz=mix(BASE).slice(0,20).map(([q,...o])=>({q,right:o[0],o:mix(o)}));
 ans=Array(20).fill(null);i=0;warn=false;show()}
 function show(){app.innerHTML='';const bar=el('div',null,'bar');
 quiz.forEach((_,k)=>{const b=el('button',k+1,(ans[k]!=null?'f ':'')+(k==i?'c':''),()=>{i=k;show()});bar.appendChild(b)});
